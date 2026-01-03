@@ -1,0 +1,26 @@
+
+
+pluginManagement {
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven {
+            url "https://storage.googleapis.com/flutter_infra_release/flutter/maven"
+        }
+    }
+}
+
+plugins {
+    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+    // MISE À JOUR DE CETTE LIGNE
+    id "com.android.application" version "8.4.1" apply false
+    // MISE À JOUR DE CETTE LIGNE
+    id "org.jetbrains.kotlin.android" version "1.9.23" apply false
+}
+
+include ":app"
+
+apply from: new File(settings.is(org.gradle.api.initialization.Settings).getRootDir(), "packages/flutter_tools/gradle/app_plugin_loader.gradle")

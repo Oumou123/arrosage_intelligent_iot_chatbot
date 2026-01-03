@@ -1,0 +1,4 @@
+enum ChatbotLanguage {
+  french,
+  wolof,
+}
